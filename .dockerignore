@@ -1,0 +1,16 @@
+node_modules/
+.git/
+.gitignore
+.vscode/
+.claude/
+docs/
+logs/
+test-fixtures/
+**/*.test.ts
+e2e.test.ts
+*.md
+.dockerignore
+Dockerfile
+.eslintrc*
+eslint.config.*
+.prettierrc*

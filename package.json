@@ -1,22 +1,22 @@
 {
-  "name": "darenasolutions-default-server-ts",
-  "version": "1.0.0",
-  "description": "Package that contains the default MCP server for typescript",
+  "name": "medigate",
+  "version": "0.1.0",
+  "description": "Policy-aware PHI access broker between healthcare AI agents and FHIR. Enforces role, purpose, consent and minimum-necessary on every tool call.",
   "main": "index.ts",
   "scripts": {
-    "start": "npx tsx index.ts",
-    "test": "tsx --test --test-reporter=spec"
+    "start": "tsx index.ts",
+    "test": "tsx --test --test-reporter=spec",
+    "test:watch": "tsx --test --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate-config": "tsx scripts/validate-config.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/darena-solutions/darena-health-community-mcp.git"
-  },
-  "author": "Darena Solutions",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/darena-solutions/darena-health-community-mcp/issues"
-  },
-  "homepage": "https://github.com/darena-solutions/darena-health-community-mcp#readme",
+  "author": "Sricharan Donkada",
+  "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "@types/cors": "^2.8.19",

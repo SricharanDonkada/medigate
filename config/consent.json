@@ -1,0 +1,14 @@
+[
+  {
+    "patientId": "demo-patient-mary-001",
+    "restrictions": [
+      {
+        "id": "mary-no-mh-research-billing",
+        "category": "mental-health",
+        "deniedRoles": ["research", "billing"],
+        "effect": "redact",
+        "reason": "Patient withheld mental-health from research and billing per consent form 2024-11-03"
+      }
+    ]
+  }
+]

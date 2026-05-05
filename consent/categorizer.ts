@@ -1,8 +1,4 @@
-import type {
-  CategoryMappings,
-  ConsentCategory,
-  ResourceType,
-} from "../schemas";
+import type { CategoryMappings, ConsentCategory, ResourceType } from "../schemas";
 
 type Coding = { system?: string; code?: string };
 type CodeableConcept = { coding?: Coding[] };

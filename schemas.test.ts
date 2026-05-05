@@ -22,7 +22,13 @@ describe("RoleSchema", () => {
 
 describe("PurposeSchema", () => {
   it("accepts the five supported purposes", () => {
-    for (const p of ["treatment", "billing", "prior-auth", "research", "patient-outreach"]) {
+    for (const p of [
+      "treatment",
+      "billing",
+      "prior-auth",
+      "research",
+      "patient-outreach",
+    ]) {
       assert.equal(PurposeSchema.parse(p), p);
     }
   });
@@ -41,7 +47,7 @@ describe("PolicyRuleSchema", () => {
     };
     const parsed = PolicyRuleSchema.parse(raw);
     assert.equal(parsed.id, "billing-patient");
-    assert.equal(parsed.transformations[0].kind, "allowFields");
+    assert.equal(parsed.transformations[0]!.kind, "allowFields");
   });
 
   it("accepts wildcards in match block", () => {
@@ -75,16 +81,18 @@ describe("ConsentRecordSchema", () => {
   it("parses a record with one redact restriction", () => {
     const raw = {
       patientId: "abc",
-      restrictions: [{
-        id: "r1",
-        category: "mental-health",
-        deniedRoles: ["research"],
-        effect: "redact",
-        reason: "Patient choice",
-      }],
+      restrictions: [
+        {
+          id: "r1",
+          category: "mental-health",
+          deniedRoles: ["research"],
+          effect: "redact",
+          reason: "Patient choice",
+        },
+      ],
     };
     const parsed = ConsentRecordSchema.parse(raw);
-    assert.equal(parsed.restrictions[0].deniedRoles?.[0], "research");
+    assert.equal(parsed.restrictions[0]!.deniedRoles?.[0], "research");
   });
 });
 
@@ -92,7 +100,7 @@ describe("CategoryMappingsSchema", () => {
   it("parses a mapping for mental-health on Condition", () => {
     const raw = {
       "mental-health": {
-        "Condition": [{ system: "http://snomed.info/sct", codes: ["35489007"] }],
+        Condition: [{ system: "http://snomed.info/sct", codes: ["35489007"] }],
       },
     };
     assert.doesNotThrow(() => CategoryMappingsSchema.parse(raw));

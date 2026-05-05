@@ -1,0 +1,11 @@
+{
+  "mental-health": {
+    "Condition": [
+      {
+        "system": "http://snomed.info/sct",
+        "codes": ["35489007", "13746004", "192080009"]
+      },
+      { "system": "http://hl7.org/fhir/sid/icd-10", "codes": ["F32", "F33", "F41"] }
+    ]
+  }
+}

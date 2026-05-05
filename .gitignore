@@ -134,3 +134,14 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Editor / AI / local-only artifacts
+.claude/
+*.local.json
+
+# Internal planning docs not intended for the public repo
+docs/superpowers/
+
+# Runtime audit ledger (ephemeral; recreated on first request)
+logs/audit.jsonl
+

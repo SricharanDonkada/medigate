@@ -5,7 +5,7 @@ import type { CategoryMappings } from "../schemas";
 
 const mappings: CategoryMappings = {
   "mental-health": {
-    "Condition": [
+    Condition: [
       { system: "http://snomed.info/sct", codes: ["35489007"] },
       { system: "http://hl7.org/fhir/sid/icd-10", codes: ["F32"] },
     ],

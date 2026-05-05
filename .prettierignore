@@ -1,0 +1,4 @@
+node_modules
+logs
+docs/superpowers
+package-lock.json

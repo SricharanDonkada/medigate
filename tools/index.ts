@@ -1,4 +1,5 @@
-import { PatientAgeToolInstance } from "./PatientAgeTool";
-import { PatientIdToolInstance } from "./PatientIdTool";
+import { findPatientIdTool } from "./FindPatientId";
+import { getPatientSummaryTool } from "./GetPatientSummary";
+import { getPatientConditionsTool } from "./GetPatientConditions";
 
-export { PatientAgeToolInstance, PatientIdToolInstance };
+export { findPatientIdTool, getPatientSummaryTool, getPatientConditionsTool };

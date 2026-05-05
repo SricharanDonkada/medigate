@@ -4,12 +4,7 @@ import { z } from "zod";
 // Enums
 // ──────────────────────────────────────────────────────────────
 
-export const RoleSchema = z.enum([
-  "physician",
-  "billing",
-  "research",
-  "scheduling",
-]);
+export const RoleSchema = z.enum(["physician", "billing", "research", "scheduling"]);
 export type Role = z.infer<typeof RoleSchema>;
 
 export const PurposeSchema = z.enum([

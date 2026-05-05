@@ -1,7 +1,8 @@
-import { Request } from "express";
-import { FhirContext } from "./fhir-context";
+import type { Request } from "express";
+import type { FhirContext } from "./fhir-context";
 import * as jose from "jose";
 import { McpConstants } from "./mcp-constants";
+import { log } from "./logger";
 
 export const FhirUtilities = {
   getFhirContext: (req: Request): FhirContext | null => {
@@ -15,14 +16,19 @@ export const FhirUtilities = {
     const token = headers[McpConstants.FhirAccessTokenHeaderName]?.toString();
     return { url, token };
   },
-  getPatientIdIfContextExists: (req: Request) => {
-    const fhirToken =
-      req.headers[McpConstants.FhirAccessTokenHeaderName]?.toString();
+  getPatientIdIfContextExists: (req: Request): string | null => {
+    const fhirToken = req.headers[McpConstants.FhirAccessTokenHeaderName]?.toString();
 
     if (fhirToken) {
-      const claims = jose.decodeJwt(fhirToken);
-      if (claims["patient"]) {
-        return claims["patient"]?.toString();
+      try {
+        const claims = jose.decodeJwt(fhirToken);
+        if (claims["patient"]) {
+          return claims["patient"]?.toString() ?? null;
+        }
+      } catch (err) {
+        log.warn("fhir-utilities.jwt-decode-failed", {
+          message: (err as Error).message,
+        });
       }
     }
 

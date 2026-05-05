@@ -1,0 +1,100 @@
+[
+  {
+    "id": "physician-treatment-full",
+    "description": "Treating physicians get full clinical view",
+    "enabled": true,
+    "match": { "role": "physician", "purpose": "treatment", "resourceType": "*" },
+    "decision": "allow",
+    "transformations": [],
+    "reason": "Full access for direct treatment (HIPAA TPO)"
+  },
+  {
+    "id": "billing-patient-fields",
+    "description": "Billing agents see demographics + coverage identifiers only",
+    "enabled": true,
+    "match": { "role": "billing", "purpose": "billing", "resourceType": "Patient" },
+    "decision": "filter",
+    "transformations": [
+      {
+        "kind": "allowFields",
+        "fields": ["resourceType", "id", "name", "birthDate", "address", "identifier"]
+      },
+      {
+        "kind": "redactFields",
+        "fields": ["address.line", "address.city"]
+      }
+    ],
+    "reason": "Minimum-necessary for claims processing"
+  },
+  {
+    "id": "research-patient-deidentify",
+    "description": "Research agents always receive de-identified patients",
+    "enabled": true,
+    "match": { "role": "research", "purpose": "research", "resourceType": "Patient" },
+    "decision": "filter",
+    "transformations": [
+      {
+        "kind": "redactFields",
+        "fields": ["name", "telecom", "address.line", "address.city"]
+      },
+      { "kind": "maskFields", "fields": ["id"], "mask": "synthetic-id" },
+      { "kind": "maskFields", "fields": ["birthDate"], "mask": "shift-date" }
+    ],
+    "reason": "Safe-harbor de-identification for secondary use"
+  },
+  {
+    "id": "scheduling-contact-only",
+    "description": "Scheduling agents see contact info only",
+    "enabled": true,
+    "match": {
+      "role": "scheduling",
+      "purpose": "patient-outreach",
+      "resourceType": "Patient"
+    },
+    "decision": "filter",
+    "transformations": [
+      {
+        "kind": "allowFields",
+        "fields": ["resourceType", "id", "name", "telecom", "communication"]
+      }
+    ],
+    "reason": "Minimum-necessary for appointment outreach"
+  },
+  {
+    "id": "physician-condition-full",
+    "description": "Physicians get full conditions for treatment",
+    "enabled": true,
+    "match": { "role": "physician", "purpose": "treatment", "resourceType": "Condition" },
+    "decision": "allow",
+    "transformations": [],
+    "reason": "Full clinical access for treatment"
+  },
+  {
+    "id": "research-condition-deidentify",
+    "description": "Research agents see conditions but with identifying fields stripped",
+    "enabled": true,
+    "match": { "role": "research", "purpose": "research", "resourceType": "Condition" },
+    "decision": "filter",
+    "transformations": [
+      {
+        "kind": "redactFields",
+        "fields": ["subject.display", "recorder", "asserter", "note"]
+      }
+    ],
+    "reason": "Conditions allowed for research with de-identification"
+  },
+  {
+    "id": "billing-condition-codes",
+    "description": "Billing agents see condition codes only (for ICD lookup)",
+    "enabled": true,
+    "match": { "role": "billing", "purpose": "billing", "resourceType": "Condition" },
+    "decision": "filter",
+    "transformations": [
+      {
+        "kind": "allowFields",
+        "fields": ["resourceType", "id", "code", "subject", "clinicalStatus"]
+      }
+    ],
+    "reason": "Condition codes required for claims; identifying narrative is not"
+  }
+]
