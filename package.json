@@ -18,7 +18,7 @@
   "author": "Sricharan Donkada",
   "license": "MIT",
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
+    "@eslint/js": "^10.0.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.2",
     "eslint": "^9.39.2",
